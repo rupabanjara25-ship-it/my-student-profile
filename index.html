@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        text-decoration: none;
+    }
+    body{
+        font-family: roboto, 'sans-serif';
+        line-height: 1.6;
+        color:#333;
+        background-color: #f8f9fa;
+    }
+    html{
+        scroll-behavior: smooth;
+    }
+    .container{
+        width: 90%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px;
+    }
+    h1, h2, h3, h4{
+        margin-bottom: 16px;
+    }
+    h2{
+        text-align: center;
+        font-size: 2.5rem;
+        color: #333;
+    }
+    h3{
+        font-size: 1.75rem;
+        color: #007bff;
+    }
+    h4{
+        color: #333;
+        font-size: 1.25rem;
+    }
+    p{
+        margin-bottom: 16px;
+        color: #555;
+    }
+    ul, ol{
+        margin-left: 15px;
+    }
+    /*===============/*
+    header
+    */
+    .main-header {
+            background: #ffffff;
+            border-bottom: 1px solid #ddd;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            width: 90%;
+            max-width: 1100px;
+        }
+        .main-header .logo {
+            font-size: 1.5rem;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 0;
+        }
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+        .main-nav li {
+            margin-left: 16px;
+        }
+        .main-nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .main-nav a:hover, .main-nav a.active {
+            color: #007bff;
+            background-color:#f8f9fa;
+        }
+/*=====home====*/
+.hero {
+            background: #ffffff;
+            text-align: center;
+            padding: 130px 16px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+/*=====profile====*/
+.container{
+    padding-top: 130px;
+}
+
+.profile-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            min-width: 100%;
+            box-sizing: border-box;
+            gap: 32px;
+            
+        }
+
+        .profile-pic {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);;
+        }
+
+        .profile-details ul, .profile-details ol {
+            margin-bottom: 16px;
+        }
+        /*========course=====*/
+        #courses {
+            background: #ffffff;
+        }
+        
+        .courses-grid {
+            display: flex;
+            gap: 32px;
+        }
+
+        .course-card {
+            flex: 1; 
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow:  0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #007bff;
+        }
+
+        .course-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .course-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .course-card li:last-child {
+            border-bottom: none;
+        }
+        
+/*====grade====*/
+.grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            overflow: hidden; 
+        }
+
+        .grades-table th, .grades-table td {
+            padding: 16px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .grades-table th {
+            background: #007bff;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .grades-table tr:nth-child(even) {
+            background: #e4ebf3;
+        }
+
+
+        .grades-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .grade-a { color: #28a745; font-weight: bold; }
+        .grade-b { color: #ffc107; font-weight: bold; }
+        /*====submit====*/
+        #feedback {
+             background: #ffffff;
+        }
+        
+        .feedback-form {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            border: 1px solid #ddd;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.25);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-submit {
+            background: #007bff;
+            color: #ffffff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #0056b3;
+        }
+
+        /* =================================
+        contact
+           ================================= */
+        .contact-card {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .contact-card p {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .contact-card .email-link {
+            display: inline-block;
+            margin-top: 16px;
+            background: #007bff;
+            color: #ffffff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .contact-card .email-link:hover {
+             background: #0056b3;
+        }
+        
+        .main-footer {
+            text-align: center;
+            padding: 32px;
+            background:#3f3c3c;
+            margin-top: 32px;
+        }
+        .main-footer p{
+            color: #b8a7a7;
+        }
+        
+/*====responsive====*/
+@media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+
+            .main-header .container {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .profile-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .courses-grid {
+                flex-direction: column;
+            }
+        }
+</style>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="#header" class="logo">Rupa Banjara</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#profile">Profile</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#grades">Grades</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome To My Student Profile</h1>
+            <p>This is my personal profile where I have included my details. It contains my courses, grades, and contact information, so you can get in touch with me.</p>
+        </section>
+
+        <section id="profile" class="container">
+            <h2>My Profile</h2>
+            <div class="profile-content">
+                    <img src="image/profile.png" alt="my profile"  class="profile-pic"> <div class="profile-details">
+                        <div>
+                            <h3>Rupa Banjara</h3>
+                            <p><strong>Course:</strong> Programming</p>
+                            
+                            <h4>Hobbies</h4>
+                            <ul>
+                                <li>Reading</li>
+                                <li>Coding</li>
+                                <li>Listening to music</li>
+                            </ul>
+                            
+                            <h4>Goals</h4>
+                            <ol>
+                                <li>Learn Web Development</li>
+                                <li>Build a Real Project</li>
+                                <li>Become a Full-Stack Developer</li>
+                            </ol>
+                        </div>
+                   
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="container-fluid"> <div class="container">
+            <h2>My Courses</h2>
+            <p style="text-align:center; max-width: 700px; margin: 0 auto 32px;">
+                This page shows all the courses I am learning and the ones I have already completed. I love improving my web development skills and tracking my progress here.
+            </p>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>Current Courses</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="course-card">
+                    <h3>Completed Courses</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="grades" class="container">
+        <h2>My Grade</h2>
+        <p style="text-align:center; margin-bottom: 32px;">12th Grade</p>
+        <table class="grades-table" border="1">
+            <thead>
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Grade</th>
+                    <th>Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Science</td>
+                    <td class="grade-a">A</td>
+                    <td>84</td>
+                </tr>
+                <tr>
+                    <td>Physics</td>
+                    <td class="grade-b">B+</td>
+                    <td>74</td>
+                </tr>
+                <tr>
+                    <td>Chemistry</td> 
+                    <td class="grade-b">B</td>
+                    <td>64</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <section id="feedback" class="container-fluid"> <div class="container">
+        <h2>Submit Feedback</h2>
+        <div class="card feedback-form">
+            <form>
+                <div class="form-group">
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" class="form-control" placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" class="form-control" placeholder="Your Email">
+                </div>
+                <div class="form-group">
+                    <label>Feedback Type:</label>
+                    <div class="radio-group">
+                        <span>
+                            <input type="radio" id="positive" name="feedback-type" value="Positive" checked>
+                            <label for="positive">Positive</label>
+                        </span>
+                        <span>
+                            <input type="radio" id="negative" name="feedback-type" value="Negative">
+                            <label for="negative">Negative</label>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="rate-us">Rate Us:</label>
+                    <select id="rate-us" class="form-control">
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feedback-text">Your Feedback:</label>
+                    <textarea id="feedback-text" class="form-control" placeholder="Enter Your Feedback"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit</button>
+            </form>
+        </div> 
+            
+     </div>
+</section>
+
+<section id="contact" class="container">
+    <div class="card contact-card">
+        <h3>Contact Us:</h3>
+        <p><strong>Email:</strong> rupabanjara25@navgurukul.org</p>
+        <p><strong>Phone:</strong> +91 8770563585</p>
+        <p><strong>Address:</strong> Jashpur, Chattisgarh, India</p>
+        <a href="mailto:rupabanjara25@navgurukul.org" class="email-link">Send Email</a>
+    </div>
+</section>
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2025 My Student Profile. All rights reserved.</p>
+    </footer>
+</body>
+</html>
